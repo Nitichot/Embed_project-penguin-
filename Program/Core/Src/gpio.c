@@ -60,7 +60,7 @@ void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(GPIOA, SPI3_A01_Pin|LD2_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, SPI3_A02_Pin|Record_Bt_Pin|Mode_Bt_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, SPI3_A02_Pin|Record_Bt_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, SPI2_CS1_Pin|SPI3_RESET1_Pin, GPIO_PIN_SET);
@@ -99,14 +99,18 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Alternate = GPIO_AF12_LPUART1;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : SPI3_A02_Pin SPI2_CS1_Pin Record_Bt_Pin Mode_Bt_Pin
-                           SPI3_RESET1_Pin */
-  GPIO_InitStruct.Pin = SPI3_A02_Pin|SPI2_CS1_Pin|Record_Bt_Pin|Mode_Bt_Pin
-                          |SPI3_RESET1_Pin;
+  /*Configure GPIO pins : SPI3_A02_Pin SPI2_CS1_Pin Record_Bt_Pin SPI3_RESET1_Pin */
+  GPIO_InitStruct.Pin = SPI3_A02_Pin|SPI2_CS1_Pin|Record_Bt_Pin|SPI3_RESET1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : Mode_Bt_Pin */
+  GPIO_InitStruct.Pin = Mode_Bt_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(Mode_Bt_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : SPI3_CS2_Pin */
   GPIO_InitStruct.Pin = SPI3_CS2_Pin;

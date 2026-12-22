@@ -82,6 +82,8 @@ void Error_Handler(void);
 #define SPI3_A02_GPIO_Port GPIOB
 #define SPI2_CS1_Pin GPIO_PIN_1
 #define SPI2_CS1_GPIO_Port GPIOB
+#define Mode_Bt_Pin GPIO_PIN_7
+#define Mode_Bt_GPIO_Port GPIOC
 #define T_SWDIO_Pin GPIO_PIN_13
 #define T_SWDIO_GPIO_Port GPIOA
 #define T_SWCLK_Pin GPIO_PIN_14
@@ -94,8 +96,6 @@ void Error_Handler(void);
 #define T_SWO_GPIO_Port GPIOB
 #define Record_Bt_Pin GPIO_PIN_4
 #define Record_Bt_GPIO_Port GPIOB
-#define Mode_Bt_Pin GPIO_PIN_5
-#define Mode_Bt_GPIO_Port GPIOB
 #define SPI3_RESET1_Pin GPIO_PIN_7
 #define SPI3_RESET1_GPIO_Port GPIOB
 
